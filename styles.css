@@ -297,8 +297,8 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) {
   :root { --gutter: 16px; --section: 64px; }
   .lang button { width: 30px; }
-  .hero { padding-top: 56px; }
-  .carousel { margin-top: 48px; }
+  .hero { padding-top: 28px; padding-bottom: 48px; }
+  .carousel { margin-top: 40px; }
   .carousel__set { grid-template-columns: 1fr; }
   .carousel__set img:nth-child(n+2) { display: none; }
   .story--center { width: 96px; }
