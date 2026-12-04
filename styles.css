@@ -304,7 +304,10 @@ button { font: inherit; color: inherit; }
   .story--center { width: 96px; }
   .ctas .btn { flex: 1 1 100%; }
   .head { margin-bottom: 48px; }
-  .case__text { padding: 24px 20px; }
+  .cases { margin-inline: calc(-1 * var(--gutter)); gap: 40px; }
+  .case { border-inline: 0; }
+  .case__media { aspect-ratio: 4 / 3; }
+  .case__text { padding: 24px 16px 32px; }
   .meta { flex-wrap: wrap; }
   .service summary { grid-template-columns: 48px 1fr 32px; }
   .service__body:not(:has(img)) { padding-left: 0; }
