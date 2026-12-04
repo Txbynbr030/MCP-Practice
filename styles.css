@@ -315,3 +315,6 @@ button { font: inherit; color: inherit; }
   .announce { font-size: 12px; gap: 8px; }
   .announce > span:last-child { display: none; }
 }
+
+.br-lg { display: none; }
+@media (min-width: 1024px) { .br-lg { display: inline; } }
