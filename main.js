@@ -120,6 +120,7 @@ if (roll && !reduceMotion) {
   let cell = 0;
   setInterval(() => {
     const cells = [...roll.children].filter((li) => li.offsetParent !== null);
+    if (!cells.length) return;
     const li = cells[cell % cells.length];
     const visible = cells.map((c) => c.querySelector(".logo").style.getPropertyValue("--src"));
     let pick = extraLogos[next % extraLogos.length];
