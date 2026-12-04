@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -16,7 +16,7 @@
   <header class="site-header" data-enter style="--i:0">
     <a class="announce" href="#contact">
       <span class="announce__tag">Open</span>
-      <span>Open for solo projects and team roles in 2026</span>
+      <span class="lg-only">Open for solo projects and team roles in 2026</span><span class="sm-only">Open for new projects in 2026</span>
       <span aria-hidden="true">→</span>
     </a>
     <div class="bar container">
@@ -165,7 +165,8 @@
           <div class="case__text">
             <div class="meta"><strong>Evo Helix</strong><span class="tags"><span class="tag tag--blue">Product</span><span class="tag tag--orange">Identity</span></span><span class="year">2024</span></div>
             <h3 class="h4">An AI-powered document management system.</h3>
-            <p class="body">The first proof of concept, built closely with front- and backend engineers: user stories and flows, low-fi to high-fi wireframes through several feedback loops, and a final Figma prototype as the base for development.</p>
+            <p class="body lg-only">The first proof of concept, built closely with front- and backend engineers: user stories and flows, low-fi to high-fi wireframes through several feedback loops, and a final Figma prototype as the base for development.</p>
+            <p class="body sm-only">The first proof of concept, built with front- and backend engineers: user flows, wireframes through several feedback loops and a final Figma prototype for development.</p>
             <a class="link" href="#">View project →</a>
           </div>
           <div class="case__media" data-slides data-reveal="media"><img src="assets/img/evo-helix.jpg" alt="Evo Helix" /><div class="story" aria-hidden="true"><i></i><i></i><i></i></div></div>
@@ -281,6 +282,6 @@
     <div class="footer__legal container"><span>© Tobias Neubauer 2026. All rights reserved.</span><a href="#">Privacy policy</a><a href="#">Imprint</a><span class="spacer"></span><a href="#">LinkedIn</a><a href="#">Xing</a></div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>

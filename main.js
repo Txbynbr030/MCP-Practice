@@ -4,14 +4,19 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 // Theme toggle (persists like the original site)
 const root = document.documentElement;
-const savedTheme = localStorage.getItem("txby-theme");
+// Storage can be blocked in embedded previews (e.g. Figma code layers), so never let it break the page
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+const savedTheme = store.get("txby-theme");
 if (savedTheme) root.dataset.theme = savedTheme;
 document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
   const sync = () => btn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
   sync();
   btn.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("txby-theme", root.dataset.theme);
+    store.set("txby-theme", root.dataset.theme);
     document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"));
   });
 });
