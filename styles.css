@@ -277,6 +277,8 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1023px) {
   :root { --gutter: 27px; --section: 94px; }
   .nav, .cta-desktop { display: none; }
+  .hero { padding-top: 28px; padding-bottom: 48px; }
+  .carousel { margin-top: 40px; }
   .menu-btn { display: grid; }
   .bar { grid-template-columns: 1fr auto; }
   .case, .case--flip { grid-template-columns: 1fr; min-height: 0; }
