@@ -253,7 +253,7 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 /* Footer (always dark band, like the original) */
 .footer { background: var(--band); color: var(--band-text); border-top: 1px solid #ffffff0f; }
 .footer .eyebrow { color: var(--band-text-3); }
-.footer__top { display: flex; justify-content: space-between; height: 47px; align-items: center; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--band-text-3); max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); }
+.footer__top { display: flex; justify-content: space-between; height: 47px; border-bottom: 1px solid var(--band-border); align-items: center; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--band-text-3); max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); }
 .footer__main { display: grid; grid-template-columns: 506px 598px; justify-content: space-between; padding-block: 48px 80px; }
 .footer__left { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .footer__claim { font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 40px; }
