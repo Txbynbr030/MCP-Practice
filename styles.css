@@ -92,7 +92,9 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 .lang button { width: 34px; height: 28px; border: 0; border-radius: 14px; background: transparent; color: var(--text-3); font-size: 13px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: background-color .25s var(--ease-out), color .25s; }
 .lang button[aria-pressed="true"] { background: var(--surface-raised); color: var(--text); }
 .menu-btn { display: none; width: 40px; height: 40px; }
-.menu { border-top: 1px solid var(--border); background: var(--bg); height: calc(100dvh - 106px); display: flex; flex-direction: column; animation: menu-in .4s var(--ease-out); }
+.menu { position: fixed; left: 0; right: 0; top: var(--menu-top, 105px); bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); display: flex; flex-direction: column; animation: menu-in .4s var(--ease-out); }
+/* Open menu: fills the viewport below the header, the page behind cannot scroll */
+html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .menu[hidden] { display: none; }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
 .menu__list { display: flex; flex-direction: column; padding-top: 8px; }
@@ -465,6 +467,7 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
 /* Contact hero: pad 76/72, left 511 gap 20, form 609 pad 32 gap 32 */
 .chero { display: grid; grid-template-columns: minmax(0, 511fr) minmax(0, 609fr); gap: 80px; align-items: start; padding-top: 76px; padding-bottom: 72px; }
 .chero__left { display: flex; flex-direction: column; gap: 20px; }
+.chero__right { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .chero__intro { display: flex; flex-direction: column; gap: 12px; }
 .chero__sub { font-size: 20px; line-height: 30px; color: var(--text-2); }
 .chero__talk { display: flex; flex-direction: column; gap: 12px; }
@@ -479,10 +482,10 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
 .fstep[hidden] { display: none; }
 .fstep legend { padding: 0; float: left; width: 100%; }
 .fstep legend + * { clear: both; }
-.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.frow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; line-height: 1.5; }
 .field .opt { color: var(--text-3); font-weight: 400; }
-.field input, .field textarea { height: 48px; padding: 0 16px; background: var(--surface-panel); border: 1px solid var(--border-strong); border-radius: 0; color: var(--text); font: 400 16px/1.5 var(--font); }
+.field input, .field textarea { width: 100%; min-width: 0; height: 48px; padding: 0 16px; background: var(--surface-panel); border: 1px solid var(--border-strong); border-radius: 0; color: var(--text); font: 400 16px/1.5 var(--font); }
 .field textarea { height: 132px; padding: 12px 16px; resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: var(--text-3); }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--text); }
@@ -492,7 +495,7 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
 .fnote a { color: var(--text); text-underline-offset: 2px; }
 
 /* Card grid "Why work with me?" / "What to expect": cards pad 20 gap 24, icon 44 */
-.why { border-top: 1px solid var(--border); padding-block: 128px; }
+.why { padding-block: 128px; }
 .why .title-2, .expect .title-2 { text-align: center; }
 .why__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 80px; }
 .icard { display: flex; flex-direction: column; gap: 24px; padding: 20px; background: var(--surface-raised); border: 1px solid var(--border); }
@@ -620,7 +623,7 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
   .pcard__meta strong { font-size: 15.47px; }
   .pcard__meta .tag { font-size: 13.47px; }
   .chero { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
-  .chero__left { gap: 40px; }
+  .chero__right { gap: 40px; }
   .chero__sub { font-size: 16.93px; line-height: 25.4px; }
   .chero__talk .ctas { flex-direction: column; }
   .chero__talk .ctas .btn { width: 100%; }

@@ -49,7 +49,8 @@ function setMenu(open) {
     : '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg>';
   menuBtn.style.background = open ? "var(--fill-subtle)" : "";
   prefControls.forEach((c) => (open ? prefsWrap.append(c) : actions.insertBefore(c, actions.firstChild && actions.querySelector(".cta-desktop"))));
-  document.body.style.overflow = open ? "hidden" : "";
+  if (open) menu.style.setProperty("--menu-top", `${Math.round(menuBtn.closest(".bar").getBoundingClientRect().bottom)}px`);
+  root.classList.toggle("menu-open", open);
 }
 menuBtn.addEventListener("click", () => setMenu(menu.hidden));
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
