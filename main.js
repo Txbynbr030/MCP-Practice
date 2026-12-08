@@ -190,3 +190,79 @@ const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit
 const updateClock = () => { if (clock) clock.textContent = fmt.format(new Date()); };
 updateClock();
 setInterval(updateClock, 15000);
+
+// Projects filter chips (All · Product · Identity · Web)
+document.querySelectorAll("[data-filter]").forEach((group) => {
+  const grid = document.querySelector("[data-filter-grid]");
+  group.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-filter-value]");
+    if (!chip) return;
+    const value = chip.dataset.filterValue;
+    group.querySelectorAll("[data-filter-value]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+    grid.querySelectorAll("[data-tags]").forEach((card) => {
+      card.hidden = value !== "All" && !card.dataset.tags.split(" ").includes(value);
+    });
+  });
+});
+
+// Contact form: step 1 (details) → step 2 (project) → opens a prefilled email
+document.querySelectorAll("[data-contact-form]").forEach((form) => {
+  const steps = form.querySelectorAll("[data-step]");
+  const bars = form.querySelectorAll(".steps__bar i");
+  const label = form.querySelector("[data-step-label]");
+  const next = form.querySelector("[data-step-next]");
+  let step = 1;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const current = form.querySelector(`[data-step="${step}"]`);
+    const invalid = [...current.querySelectorAll("input, textarea")].find((f) => !f.checkValidity());
+    if (invalid) { invalid.reportValidity(); return; }
+    if (step === 1) {
+      step = 2;
+      steps.forEach((s) => (s.hidden = s.dataset.step !== "2"));
+      bars[1].classList.add("on");
+      label.textContent = "Step 2 of 2";
+      next.innerHTML = "Send&nbsp;&nbsp;→";
+      form.querySelector("textarea").focus();
+      return;
+    }
+    const d = Object.fromEntries(new FormData(form));
+    const body = `${d.project}\n\n${d.name}${d.company ? " · " + d.company : ""}\n${d.email}`;
+    window.location.href = `mailto:tobias.neubauer.1@web.de?subject=${encodeURIComponent("New project · " + d.name)}&body=${encodeURIComponent(body)}`;
+  });
+});
+
+// Booking calendar: pick an open day, switch 12h/24h, slots prefill an email
+document.querySelectorAll("[data-cal]").forEach((cal) => {
+  const dayLabel = cal.querySelector("[data-cal-day]");
+  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  let day = 10;
+  let fmt = "12";
+  const to24 = (t) => {
+    const [, h, m, ap] = t.match(/(\d+):(\d+)(am|pm)/);
+    return `${String((+h % 12) + (ap === "pm" ? 12 : 0)).padStart(2, "0")}:${m}`;
+  };
+  const render = () => {
+    dayLabel.innerHTML = `${names[new Date(2026, 11, day).getDay()]} <span>${day}</span>`;
+    cal.querySelectorAll("[data-time]").forEach((a) => {
+      const t = fmt === "24" ? to24(a.dataset.time) : a.dataset.time;
+      a.textContent = t;
+      a.href = `mailto:tobias.neubauer.1@web.de?subject=${encodeURIComponent(`Intro call · ${names[new Date(2026, 11, day).getDay()]} ${day} Dec, ${t} (Berlin)`)}`;
+    });
+  };
+  cal.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-day]");
+    if (d) {
+      day = +d.dataset.day;
+      cal.querySelectorAll("[data-day]").forEach((b) => b.setAttribute("aria-pressed", String(b === d)));
+      render();
+    }
+    const f = e.target.closest("[data-fmt]");
+    if (f) {
+      fmt = f.dataset.fmt;
+      cal.querySelectorAll("[data-fmt]").forEach((b) => b.setAttribute("aria-pressed", String(b === f)));
+      render();
+    }
+  });
+  render();
+});

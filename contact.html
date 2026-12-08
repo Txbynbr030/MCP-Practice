@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact · Txby</title>
+  <meta name="description" content="Tell me about your project. I’ll help you shape the scope, timeline and next steps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=12" />
+</head>
+<body class="page-subtle">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="announce" href="contact.html">
+      <span class="announce__tag">Open</span>
+      <span class="lg-only">Open for solo projects and team roles in 2026</span><span class="sm-only">Open for new projects in 2026</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <div class="bar container">
+      <a class="brand" href="index.html" aria-label="Txby home">
+        <img class="avatar" src="assets/img/avatar.jpg" alt="" width="32" height="32" />
+        <span>Txby</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true" data-lang="en">EN</button>
+          <button type="button" aria-pressed="false" data-lang="de">DE</button>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme">
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm cta-desktop" href="contact.html">Let's talk</a>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <nav class="menu__list container" aria-label="Mobile">
+        <a href="index.html">Home <span>→</span></a>
+        <a href="index.html#about">About <span>→</span></a>
+        <a href="projects.html">Projects <span>→</span></a>
+        <a href="contact.html">Contact <span>→</span></a>
+      </nav>
+      <div class="menu__prefs container"><span class="eyebrow">Preferences</span></div>
+      <div class="menu__cta container"><a class="btn btn-primary btn-block" href="contact.html">Let's talk</a></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="chero container">
+      <div class="chero__left">
+        <div class="chero__intro">
+          <p class="eyebrow">Start a project</p>
+          <h1 class="title-1">Tell me about<br />your project.</h1>
+          <p class="chero__sub">I’ll help you shape the scope, timeline<br class="br-lg" /> and next steps.</p>
+        </div>
+        <div class="chero__talk">
+          <p>Prefer to talk?</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="book-call.html">Book an intro call</a>
+            <a class="btn btn-secondary" href="mailto:tobias.neubauer.1@web.de">Email tobias.neubauer.1@web.de</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card" data-contact-form novalidate>
+        <div class="steps">
+          <p class="eyebrow" data-step-label>Step 1 of 2</p>
+          <div class="steps__bar" aria-hidden="true"><i class="on"></i><i></i></div>
+        </div>
+        <fieldset class="fstep" data-step="1">
+          <legend class="title-4">Your details</legend>
+          <div class="frow">
+            <label class="field">Your name<input name="name" autocomplete="name" required /></label>
+            <label class="field">Email<input name="email" type="email" autocomplete="email" required /></label>
+          </div>
+          <label class="field"><span>Company or website <span class="opt">(optional)</span></span><input name="company" placeholder="yourcompany.com" /></label>
+        </fieldset>
+        <fieldset class="fstep" data-step="2" hidden>
+          <legend class="title-4">Your project</legend>
+          <label class="field">What are you building?<textarea name="project" placeholder="A few lines about the product, the goal and the timeline." required></textarea></label>
+        </fieldset>
+        <div class="factions">
+          <button class="btn btn-primary" type="submit" data-step-next>Continue&nbsp;&nbsp;→</button>
+          <p class="fnote">I only use these details to reply to you. <a href="#">Privacy policy</a></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="roll roll--subtle" aria-label="Clients">
+      <p class="roll__label container">Worked with teams and brands like</p>
+      <div class="roll__band">
+        <ul class="roll__grid container" data-roll>
+          <li><span class="logo" style="--src:url(assets/logos/ebay.svg);--w:52px"></span></li>
+          <li><span class="logo" style="--src:url(assets/logos/joom.svg);--w:71px"></span></li>
+          <li><span class="logo" style="--src:url(assets/logos/novamind.svg);--w:97px"></span></li>
+          <li><span class="logo" style="--src:url(assets/logos/terrainq.svg);--w:82px"></span></li>
+          <li><span class="logo" style="--src:url(assets/logos/reziprok.svg);--w:80px"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <div class="container">
+        <h2 class="title-2" id="why-title" data-reveal>Why work with me?</h2>
+        <div class="why__grid">
+          <article class="icard" data-reveal><span class="icard__icon"><span class="ico" style="--src:url(assets/icons/solo.svg)" aria-hidden="true"></span></span><div class="icard__text"><h3 class="title-5">Solo or with your team</h3><p>I ship on my own or slot into your team, your tools and your Git workflow.</p></div></article>
+          <article class="icard" data-reveal><span class="icard__icon"><span class="ico" style="--src:url(assets/icons/code.svg)" aria-hidden="true"></span></span><div class="icard__text"><h3 class="title-5">Design and code in one</h3><p>Designed in Figma and built in code by the same person, so nothing gets lost in handoff.</p></div></article>
+          <article class="icard" data-reveal><span class="icard__icon"><span class="ico" style="--src:url(assets/icons/next-step.svg)" aria-hidden="true"></span></span><div class="icard__text"><h3 class="title-5">A clear next step</h3><p>After our first call you’ll have a scope, a timeline and the next steps.</p></div></article>
+          <article class="icard" data-reveal><span class="icard__icon"><span class="ico" style="--src:url(assets/icons/ai.svg)" aria-hidden="true"></span></span><div class="icard__text"><h3 class="title-5">AI-native, designer-led</h3><p>AI does the heavy lifting. A designer’s eye checks every detail.</p></div></article>
+          <article class="icard" data-reveal><span class="icard__icon"><span class="ico" style="--src:url(assets/icons/weeks.svg)" aria-hidden="true"></span></span><div class="icard__text"><h3 class="title-5">Live in weeks</h3><p>Product design, branding and websites, shipped in weeks instead of months.</p></div></article>
+          <article class="icard" data-reveal><span class="icard__icon"><span class="ico" style="--src:url(assets/icons/grow.svg)" aria-hidden="true"></span></span><div class="icard__text"><h3 class="title-5">Built to grow</h3><p>Tokens, components and names shared by design and code keep your product consistent as it grows.</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top container"><span>Berlin | <time data-clock>--:--</time></span><span>Remote | Europe &amp; worldwide</span></div>
+    <div class="footer__main container">
+      <div class="footer__left">
+        <div>
+          <p class="footer__claim">Shipping design for you,<br />or with your team.</p>
+          <div class="footer__contact">
+            <div><span class="eyebrow">Let's talk</span><a href="book-call.html">Book an intro call</a></div>
+            <div><span class="eyebrow">Send email</span><a href="mailto:tobias.neubauer.1@web.de">tobias.neubauer.1@web.de</a></div>
+          </div>
+        </div>
+        <div class="footer__profile"><img src="assets/img/avatar.jpg" alt="" width="40" height="40" /><span>Tobias Neubauer</span></div>
+      </div>
+      <div class="footer__cols">
+        <div><span class="eyebrow">Projects</span><a href="cert-rep.html">Cert-Rep</a><a href="projects.html">Evo Helix</a><a href="projects.html">Reziprok</a><a href="projects.html">All projects →</a></div>
+        <div><span class="eyebrow">Services</span><a href="index.html#services">Product Design</a><a href="index.html#services">Design Systems</a><a href="index.html#services">Visual Identity</a><a href="index.html#services">Web Design &amp; Development</a></div>
+        <div><span class="eyebrow">Pages</span><a href="index.html">Home</a><a href="index.html#about">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></div>
+        <div class="footer__address"><span class="eyebrow">Address</span><p><span class="flag" aria-hidden="true"></span>Waldowallee 128,<br />10318 Berlin, Germany</p></div>
+      </div>
+    </div>
+    <div class="footer__legal container"><span>© Tobias Neubauer 2026. All rights reserved.</span><a href="#">Privacy policy</a><a href="#">Imprint</a><span class="spacer"></span><a href="#">LinkedIn</a><a href="#">Xing</a></div>
+  </footer>
+
+  <script src="main.js?v=12"></script>
+</body>
+</html>
