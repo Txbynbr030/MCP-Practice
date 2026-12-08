@@ -76,7 +76,7 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 
 /* Header: announcement 32 + bar 73 */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
-.announce { display: flex; justify-content: center; align-items: center; gap: 12px; height: 32px; padding: 0 40px; background: #0f0f0f; color: #f5f5f5bf; font-size: 14px; line-height: 1.3; text-decoration: none; position: relative; overflow: hidden; }
+.announce { display: flex; justify-content: center; align-items: center; gap: 12px; height: 32px; padding: 0 40px; background: #0f0f0f; box-shadow: inset 0 -1px var(--border); color: #f5f5f5bf; font-size: 14px; line-height: 1.3; text-decoration: none; position: relative; overflow: hidden; }
 [data-theme="dark"] .announce { background: #111; }
 .announce::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, #ffffff14 50%, transparent 60%); transform: translateX(-100%); animation: shine 5s var(--ease-out) 1.2s infinite; }
 @keyframes shine { 30%, 100% { transform: translateX(100%); } }
@@ -426,6 +426,7 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 /* ============ Subpages (Figma: Portfolio – Projects, Case study, Contact, Book a call) ============ */
 .page-subtle { background: var(--bg-subtle); }
 .page-subtle .site-header { background: var(--bg); }
+.page-subtle .contact { background: var(--grad-contact), var(--bg-subtle); }
 .ico { display: block; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .title-1 { font: 600 56px/1.15 var(--font-display); letter-spacing: -0.02em; }
 .title-2 { font: 600 42px/1.15 var(--font-display); letter-spacing: -0.02em; }
@@ -435,10 +436,10 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 .roll--subtle .roll__band { background: var(--bg-subtle); }
 
 /* Projects head: pad 60/48, gaps 16/16/44 */
-.phead { padding-top: 60px; padding-bottom: 48px; }
+.phead { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 60px; padding-bottom: 48px; }
 .phead .title-1 { margin-top: 16px; }
 .phead__sub { margin-top: 16px; font-size: 18px; font-weight: 500; line-height: 27px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 44px; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 44px; }
 .chip { height: 40px; padding: 0 16px; border: 1px solid var(--border-strong); background: var(--surface-raised); font-size: 14px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: background-color .2s, color .2s; }
 .chip:hover { background: var(--fill-subtle); }
 .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
