@@ -465,9 +465,10 @@ a.pcard:hover .pcard__media img { transform: scale(1.04); }
 a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
 
 /* Contact hero: pad 76/72, left 511 gap 20, form 609 pad 32 gap 32 */
-.chero { display: grid; grid-template-columns: minmax(0, 511fr) minmax(0, 609fr); gap: 80px; align-items: start; padding-top: 76px; padding-bottom: 72px; }
-.chero__left { display: flex; flex-direction: column; gap: 20px; }
-.chero__right { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.chero { display: grid; grid-template-columns: minmax(0, 511fr) minmax(0, 609fr); grid-template-rows: auto 1fr; grid-template-areas: "intro form" "talk form"; gap: 20px 80px; align-items: start; padding-top: 76px; padding-bottom: 72px; }
+.chero__intro { grid-area: intro; }
+.chero .form-card { grid-area: form; }
+.chero__talk { grid-area: talk; }
 .chero__intro { display: flex; flex-direction: column; gap: 12px; }
 .chero__sub { font-size: 20px; line-height: 30px; color: var(--text-2); }
 .chero__talk { display: flex; flex-direction: column; gap: 12px; }
@@ -622,8 +623,7 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
   .pgrid { grid-template-columns: 1fr 1fr; padding-bottom: 96px; }
   .pcard__meta strong { font-size: 15.47px; }
   .pcard__meta .tag { font-size: 13.47px; }
-  .chero { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
-  .chero__right { gap: 40px; }
+  .chero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "intro" "form" "talk"; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
   .chero__sub { font-size: 16.93px; line-height: 25.4px; }
   .chero__talk .ctas { flex-direction: column; }
   .chero__talk .ctas .btn { width: 100%; }

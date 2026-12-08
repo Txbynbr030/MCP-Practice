@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body class="page-subtle page-contact">
   <a class="skip" href="#main">Skip to content</a>
@@ -59,15 +59,12 @@
 
   <main id="main">
     <section class="chero container">
-      <div class="chero__left">
-        <div class="chero__intro">
+      <div class="chero__intro">
           <p class="eyebrow">Start a project</p>
           <h1 class="title-1">Tell me about<br />your project.</h1>
           <p class="chero__sub">I’ll help you shape the scope, timeline<br class="br-lg" /> and next steps.</p>
-        </div>
       </div>
 
-      <div class="chero__right">
       <form class="form-card" data-contact-form novalidate>
         <div class="steps">
           <p class="eyebrow" data-step-label>Step 1 of 2</p>
@@ -76,8 +73,8 @@
         <fieldset class="fstep" data-step="1">
           <legend class="title-4">Your details</legend>
           <div class="frow">
-            <label class="field">Your name<input name="name" autocomplete="name" required /></label>
-            <label class="field">Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label class="field">Your name<input name="name" autocomplete="name" placeholder="Jane Doe" required /></label>
+            <label class="field">Email<input name="email" type="email" autocomplete="email" placeholder="jane@company.com" required /></label>
           </div>
           <label class="field"><span>Company or website <span class="opt">(optional)</span></span><input name="company" placeholder="yourcompany.com" /></label>
         </fieldset>
@@ -96,7 +93,6 @@
           <a class="btn btn-primary" href="book-call.html">Book an intro call</a>
           <a class="btn btn-secondary" href="mailto:tobias.neubauer.1@web.de">Email tobias.neubauer.1@web.de</a>
         </div>
-      </div>
       </div>
     </section>
 
@@ -151,6 +147,6 @@
     <div class="footer__legal container"><span>© Tobias Neubauer 2026. All rights reserved.</span><a href="#">Privacy policy</a><a href="#">Imprint</a><span class="spacer"></span><a href="#">LinkedIn</a><a href="#">Xing</a></div>
   </footer>
 
-  <script src="main.js?v=16"></script>
+  <script src="main.js?v=17"></script>
 </body>
 </html>
