@@ -553,6 +553,7 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
 
 /* Case study */
 .page-case { padding-bottom: 65px; }
+.page-case .site-header { position: relative; }
 .cshero { display: grid; grid-template-columns: minmax(0, 720fr) minmax(300px, 400fr); gap: 80px; align-items: start; padding-top: 60px; padding-bottom: 64px; }
 .cshero .eyebrow { color: var(--text-2); }
 .cshero .title-1 { margin-top: 16px; }
@@ -593,7 +594,7 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
 .points b { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border); font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--text-2); }
 .points div { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
 .points p { font-size: 16px; line-height: 1.5; color: var(--text-2); }
-.aside-card { position: sticky; top: 130px; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 4px; background: var(--band); border: 1px solid var(--band-border); color: var(--band-text); }
+.aside-card { position: sticky; top: 32px; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 4px; background: var(--band); border: 1px solid var(--band-border); color: var(--band-text); }
 .aside-card .eyebrow { color: var(--band-text-2); }
 .aside-card > p:not(.eyebrow) { font-size: 14px; line-height: 1.5; color: var(--band-text-2); }
 .aside-card ul { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 8px 0; font-size: 14px; font-weight: 500; line-height: 1.5; }
