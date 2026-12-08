@@ -134,7 +134,7 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 /* Logo roll: label pad 24/16, band 74 with 240px cells */
 .roll__label { margin: 0 auto; padding-top: 24px; padding-bottom: 16px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--text-3); }
 .roll__band { border-block: 1px solid var(--border); background: var(--bg); }
-.roll__grid { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); height: 72px; padding: 0; max-width: var(--container); }
+.roll__grid { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); height: 72px; padding: 0 var(--gutter); max-width: calc(var(--container) + 2 * var(--gutter)); }
 .roll__grid li { display: grid; place-items: center; overflow: hidden; border-left: 1px solid var(--border); }
 .roll__grid li:last-child { border-right: 1px solid var(--border); }
 .logo { display: block; width: var(--w); height: 22px; background: var(--text); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; transition: transform .5s var(--ease-out), opacity .5s; }
@@ -427,6 +427,8 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 .page-subtle { background: var(--bg-subtle); }
 .page-subtle .site-header { background: var(--bg); }
 .page-subtle .contact { background: var(--grad-contact), var(--bg-subtle); }
+[data-theme="dark"] .page-contact { background: var(--bg); }
+[data-theme="dark"] .page-contact .roll--subtle .roll__band { background: var(--bg); }
 .ico { display: block; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .title-1 { font: 600 56px/1.15 var(--font-display); letter-spacing: -0.02em; }
 .title-2 { font: 600 42px/1.15 var(--font-display); letter-spacing: -0.02em; }
