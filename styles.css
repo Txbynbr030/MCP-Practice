@@ -430,6 +430,8 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .page-subtle .site-header { background: var(--bg); }
 .page-subtle .contact { background: var(--grad-contact), var(--bg-subtle); }
 [data-theme="dark"] .page-contact { background: var(--bg); }
+[data-theme="dark"] .page-projects { background: var(--bg); }
+[data-theme="dark"] .page-projects .contact { background: var(--grad-contact), var(--bg); }
 [data-theme="dark"] .page-contact .roll--subtle .roll__band { background: var(--bg); }
 .ico { display: block; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .title-1 { font: 600 56px/1.15 var(--font-display); letter-spacing: -0.02em; }
