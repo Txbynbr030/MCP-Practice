@@ -5,7 +5,8 @@ Static HTML/CSS/JS (no build step). Open `index.html` or serve the folder.
 Pages (built from the Figma file "MCP Practice", page "Portfolio – Txby"):
 - `index.html` – landing page
 - `projects.html` – all projects with filter chips (All · Product · Identity · Web)
-- `cert-rep.html` – case study template (hero + facts, overview, chapters with sticky aside, gallery, more case studies, sticky action bar)
+- `cert-rep.html` – case study template (hero + facts, overview, chapters with sticky aside, gallery, more case studies)
+- `sonotion.html` – case study built on the same template
 - `contact.html` – two-step project form (opens a prefilled email)
 - `book-call.html` – intro call page with the booking calendar (slots prefill an email until a real cal.com link exists)
 
