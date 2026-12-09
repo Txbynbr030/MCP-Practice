@@ -148,7 +148,6 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .services { border-top: 0; }
 .service + .service { border-top: 1px solid var(--border); }
 .service summary { display: grid; grid-template-columns: 1fr 32px; align-items: center; min-height: 96px; cursor: pointer; list-style: none; }
-.service[open] summary { min-height: 72px; }
 .service .h3 { transition: color .2s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .service summary:hover .h3 { color: var(--text-2); } }
 .service summary::-webkit-details-marker { display: none; }
@@ -324,9 +323,7 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
   .roll__grid { grid-template-columns: repeat(3, 1fr); }
   .roll__grid li:nth-child(n+4) { display: none; }
   .roll__grid li:nth-child(3) { border-right: 1px solid var(--border); }
-  .service summary { grid-template-columns: 1fr 32px; column-gap: 24px; min-height: 0; padding-block: 24px; }
-  .service[open] summary { min-height: 0; }
-  .service:first-child[open] summary { padding-top: 0; }
+  .service summary { grid-template-columns: 1fr 24px; column-gap: 24px; min-height: 0; padding-block: 24px; }
   .service .h3 { font-size: 27.7px; }
   .pm { width: 24px; height: 24px; }
   .pm::before, .pm::after { top: 11px; height: 2px; }
