@@ -125,7 +125,7 @@ if (roll && !reduceMotion) {
     const li = cells[cell % cells.length];
     const visible = cells.map((c) => c.querySelector(".logo:last-child").style.getPropertyValue("--src"));
     let pick = extraLogos[next % extraLogos.length];
-    for (let k = 0; k < extraLogos.length && visible.includes(`url(assets/logos/${pick[0]}.svg)`); k++) {
+    for (let k = 0; k < extraLogos.length && visible.some((v) => v.includes(`/${pick[0]}.svg`)); k++) {
       next++;
       pick = extraLogos[next % extraLogos.length];
     }
@@ -134,7 +134,7 @@ if (roll && !reduceMotion) {
     // Old and new logo cross the cell at the same time, like DesignMe's roll
     const logo = li.querySelector(".logo:last-child");
     const incoming = logo.cloneNode();
-    incoming.style.setProperty("--src", `url(assets/logos/${pick[0]}.svg)`);
+    incoming.style.setProperty("--src", `url(assets/logos/${pick[0]}.svg?v=2)`);
     incoming.style.setProperty("--w", pick[1] + "px");
     li.append(incoming);
     const d = li.offsetHeight;
