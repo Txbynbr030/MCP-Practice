@@ -415,7 +415,6 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
   .case__text .h4 { font-size: 18px; }
   .case__text .body { font-size: 15px; }
   .case__text .link { margin-top: 30px; }
-  .meta { flex-wrap: wrap; }
   .timeline h3 { font-size: 18px; }
   .about { gap: 40px; }
   .facts > div { grid-template-columns: 1fr; gap: 6px; }
@@ -477,6 +476,10 @@ a.pcard:hover .pcard__media img { transform: scale(1.04); }
 .pcard__meta { display: flex; align-items: center; gap: 8px; min-height: 26px; box-sizing: content-box; padding: 20px 12px 16px; border-bottom: 1px solid var(--border); }
 .pcard__meta strong { font-size: 16px; font-weight: 600; line-height: 1.5; }
 .pcard__meta .year { margin-left: auto; }
+/* Name and year stay on one line; only the tags wrap, so nothing overlaps the year */
+.pcard__meta, .meta { align-items: flex-start; }
+.pcard__meta strong, .meta strong, .pcard__meta .year, .meta .year { flex: none; white-space: nowrap; line-height: 26px; }
+.pcard__meta .tags, .meta .tags { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; }
 .pcard__title { display: flex; gap: 16px; align-items: flex-start; padding: 16px 12px 12px; }
 .pcard__title h3 { flex: 1; }
 .pcard__arrow { flex: none; display: grid; place-items: center; width: 32px; height: 32px; background: var(--bg); border: 1px solid var(--border); font-size: 14px; line-height: 1.5; transition: background-color .2s, color .2s; }
