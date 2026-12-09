@@ -140,11 +140,9 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .roll__grid li { display: grid; place-items: center; overflow: hidden; border-left: 1px solid var(--border); }
 .roll__grid li:last-child { border-right: 1px solid var(--border); }
 /* Logos never touch the cell edges: width capped like DesignMe, wide marks scale down */
-.logo { display: block; width: min(var(--w), 104px); max-width: calc(100% - 32px); height: 22px; background: var(--text); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; transition: transform .5s var(--ease-out), opacity .5s; }
-.logo.out { transform: translateY(-140%); opacity: 0; }
-.logo.in { animation: logo-in .5s var(--ease-out); }
+.logo { display: block; width: min(var(--w), 104px); max-width: calc(100% - 32px); height: 22px; background: var(--text); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.roll__grid li > .logo { grid-area: 1 / 1; }
 @media (max-width: 640px) { .logo { width: min(calc(var(--w) * 20 / 22), 96px); max-width: calc(100% - 24px); height: 20px; } }
-@keyframes logo-in { from { transform: translateY(140%); opacity: 0; } }
 
 /* Services accordion: open row 72, closed 96, number col 136 */
 .services { border-top: 0; }

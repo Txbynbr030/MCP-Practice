@@ -123,7 +123,7 @@ if (roll && !reduceMotion) {
     const cells = [...roll.children].filter((li) => li.offsetParent !== null);
     if (!cells.length) return;
     const li = cells[cell % cells.length];
-    const visible = cells.map((c) => c.querySelector(".logo").style.getPropertyValue("--src"));
+    const visible = cells.map((c) => c.querySelector(".logo:last-child").style.getPropertyValue("--src"));
     let pick = extraLogos[next % extraLogos.length];
     for (let k = 0; k < extraLogos.length && visible.includes(`url(assets/logos/${pick[0]}.svg)`); k++) {
       next++;
@@ -131,16 +131,16 @@ if (roll && !reduceMotion) {
     }
     next++;
     cell++;
-    const logo = li.querySelector(".logo");
-    logo.classList.add("out");
-    setTimeout(() => {
-      logo.style.setProperty("--src", `url(assets/logos/${pick[0]}.svg)`);
-      logo.style.setProperty("--w", pick[1] + "px");
-      logo.classList.remove("out");
-      logo.classList.remove("in");
-      void logo.offsetWidth;
-      logo.classList.add("in");
-    }, 450);
+    // Old and new logo cross the cell at the same time, like DesignMe's roll
+    const logo = li.querySelector(".logo:last-child");
+    const incoming = logo.cloneNode();
+    incoming.style.setProperty("--src", `url(assets/logos/${pick[0]}.svg)`);
+    incoming.style.setProperty("--w", pick[1] + "px");
+    li.append(incoming);
+    const d = li.offsetHeight;
+    const timing = { duration: 620, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both" };
+    logo.animate([{ transform: "translateY(0)", filter: "blur(0)", opacity: 1 }, { transform: `translateY(${-d}px)`, filter: "blur(3px)", opacity: 0 }], timing).finished.then(() => logo.remove());
+    incoming.animate([{ transform: `translateY(${d}px)`, filter: "blur(3px)", opacity: 0 }, { transform: "translateY(0)", filter: "blur(0)", opacity: 1 }], timing);
   }, 2200);
 }
 
