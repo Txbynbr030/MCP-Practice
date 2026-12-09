@@ -572,6 +572,7 @@ a.pcard:hover .pcard__arrow { background: var(--text); color: var(--bg); }
 .csstats span { font-size: 16px; line-height: 1.5; color: var(--text-2); }
 .cssum { display: flex; flex-direction: column; padding: 40px; }
 .cssum__logo { width: 114px; height: 32px; color: var(--text); }
+.cssum__logo--sonotion { width: 183px; }
 .cssum .title-4 { margin-top: 32px; }
 .cssum__rule { width: 64px; height: 2px; margin-top: auto; background: var(--text); }
 .author { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
