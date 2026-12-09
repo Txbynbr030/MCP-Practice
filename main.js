@@ -113,35 +113,41 @@ document.querySelectorAll("[data-slides]").forEach((el) => slideObserver.observe
 // Logo roll: cells swap to the next logo one after another (DesignMe roll)
 const extraLogos = [
   ["cert-rep", 79], ["sonotion", 126], ["reziprok", 113], ["wolfson", 169], ["freiheit", 78], ["johannesstift", 125],
-  ["ebay", 52], ["joom", 71], ["novamind", 97], ["terrainq", 82],
+  ["ebay", 52], ["joom", 71], ["novamind", 142], ["terrainq", 82],
 ];
 const roll = document.querySelector("[data-roll]");
 if (roll && !reduceMotion) {
   let next = 0;
-  let cell = 0;
-  setInterval(() => {
-    const cells = [...roll.children].filter((li) => li.offsetParent !== null);
-    if (!cells.length) return;
-    const li = cells[cell % cells.length];
-    const visible = cells.map((c) => c.querySelector(".logo:last-child").style.getPropertyValue("--src"));
-    let pick = extraLogos[next % extraLogos.length];
-    for (let k = 0; k < extraLogos.length && visible.some((v) => v.includes(`/${pick[0]}.svg`)); k++) {
-      next++;
-      pick = extraLogos[next % extraLogos.length];
-    }
-    next++;
-    cell++;
+  let last = [];
+  const swap = (li, pick) => {
     // Old and new logo cross the cell at the same time, like DesignMe's roll
     const logo = li.querySelector(".logo:last-child");
     const incoming = logo.cloneNode();
-    incoming.style.setProperty("--src", `url(assets/logos/${pick[0]}.svg?v=2)`);
+    incoming.style.setProperty("--src", `url(assets/logos/${pick[0]}.svg?v=3)`);
     incoming.style.setProperty("--w", pick[1] + "px");
     li.append(incoming);
     const d = li.offsetHeight;
     const timing = { duration: 620, easing: "cubic-bezier(.65, 0, .35, 1)", fill: "both" };
     logo.animate([{ transform: "translateY(0)", filter: "blur(0)", opacity: 1 }, { transform: `translateY(${-d}px)`, filter: "blur(3px)", opacity: 0 }], timing).finished.then(() => logo.remove());
     incoming.animate([{ transform: `translateY(${d}px)`, filter: "blur(3px)", opacity: 0 }, { transform: "translateY(0)", filter: "blur(0)", opacity: 1 }], timing);
-  }, 2200);
+  };
+  setInterval(() => {
+    const cells = [...roll.children].filter((li) => li.offsetParent !== null);
+    if (cells.length < 2) return;
+    // Two or three cells change per tick (never the same cells twice in a row)
+    const count = cells.length > 3 && Math.random() < 0.4 ? 3 : 2;
+    const pool = cells.filter((c) => !last.includes(c));
+    const chosen = (pool.length >= count ? pool : cells).sort(() => Math.random() - 0.5).slice(0, count);
+    last = chosen;
+    const shown = cells.map((c) => c.querySelector(".logo:last-child").style.getPropertyValue("--src"));
+    chosen.forEach((li, i) => {
+      let pick = extraLogos[next % extraLogos.length];
+      for (let k = 0; k < extraLogos.length && shown.some((v) => v.includes(`/${pick[0]}.svg`)); k++) pick = extraLogos[++next % extraLogos.length];
+      next++;
+      shown.push(`/${pick[0]}.svg`);
+      setTimeout(() => swap(li, pick), i * 120);
+    });
+  }, 2600);
 }
 
 // Tools marquee: duplicate the list so translateX(-50%) loops seamlessly
