@@ -148,7 +148,9 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .services { border-top: 0; }
 .service + .service { border-top: 1px solid var(--border); }
 .service summary { display: grid; grid-template-columns: 1fr 32px; align-items: center; min-height: 96px; cursor: pointer; list-style: none; }
-.service[open] summary { min-height: 72px; align-items: start; }
+.service[open] summary { min-height: 72px; }
+.service .h3 { transition: color .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .service summary:hover .h3 { color: var(--text-2); } }
 .service summary::-webkit-details-marker { display: none; }
 .service .h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; font-size: clamp(24px, 2.9vw, 42px); line-height: 1.15; }
 .pm { position: relative; width: 32px; height: 32px; align-self: center; }
@@ -326,6 +328,8 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
   .service[open] summary { min-height: 0; }
   .service:first-child[open] summary { padding-top: 0; }
   .service .h3 { font-size: 27.7px; }
+  .pm { width: 24px; height: 24px; }
+  .pm::before, .pm::after { top: 11px; height: 2px; }
   .service__body, .service__body:not(:has(img)) { grid-template-columns: 1fr; gap: 24px; padding-left: 0; }
   .service__body img { aspect-ratio: auto; height: 428px; }
   .service__copy { padding-right: 0; }

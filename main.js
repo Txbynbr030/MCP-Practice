@@ -204,6 +204,8 @@ document.querySelectorAll("[data-filter]").forEach((group) => {
       card.hidden = value !== "All" && !card.dataset.tags.split(" ").includes(value);
     });
   });
+  const preset = new URLSearchParams(location.search).get("filter");
+  group.querySelector(`[data-filter-value="${preset}"]`)?.click();
 });
 
 // Contact form: step 1 (details) → step 2 (project) → opens a prefilled email
