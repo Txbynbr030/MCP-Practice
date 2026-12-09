@@ -112,7 +112,7 @@ document.querySelectorAll("[data-slides]").forEach((el) => slideObserver.observe
 
 // Logo roll: cells swap to the next logo one after another (DesignMe roll)
 const extraLogos = [
-  ["cert-rep", 79], ["reziprok", 80], ["wolfson", 169], ["freiheit", 78], ["johannesstift", 125],
+  ["cert-rep", 79], ["sonotion", 126], ["reziprok", 80], ["wolfson", 169], ["freiheit", 78], ["johannesstift", 125],
   ["ebay", 52], ["joom", 71], ["novamind", 97], ["terrainq", 82],
 ];
 const roll = document.querySelector("[data-roll]");
