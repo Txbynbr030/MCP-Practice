@@ -221,6 +221,13 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .case__media[data-slide="1"] img { transform: scale(1.12); object-position: 30% 40%; }
 .case__media[data-slide="2"] img { transform: scale(1.2); object-position: 70% 60%; }
 .case:hover .case__media img { transform: scale(1.04); }
+/* Whole card is clickable: the project link stretches over the card */
+.case { position: relative; transition: border-color .2s var(--ease-out); }
+.case .link:not([href="#"])::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.case:has(.link:not([href="#"])):hover { border-color: var(--border-strong); }
+.case:has(.link:not([href="#"])):hover .link { text-decoration-thickness: 2px; }
+.case .link:focus-visible { outline: none; }
+.case:has(.link:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
 /* Cards with several images: each story step shows its own image instead of a zoom */
 .case__media--multi img:not(:first-of-type) { opacity: 0; }
 .case__media--multi[data-slide] img { opacity: 0; transform: scale(1.04); object-position: 50% 50%; transition: opacity .6s var(--ease-out), transform 4s linear; }
