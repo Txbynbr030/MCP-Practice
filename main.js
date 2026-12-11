@@ -43,7 +43,7 @@ prefs.append(prefsWrap);
 // Icon morphs like DesignMe: dots shrink (corners + center stay as the X's ends), then the X draws in
 const dots = [[4, 4], [10, 4], [16, 4], [4, 10], [10, 10], [16, 10], [4, 16], [10, 16], [16, 16]]
   .map(([x, y], i) => `<circle class="${i % 2 ? "dot-off" : "dot-x"}" cx="${x}" cy="${y}" r="1.6"/>`).join("");
-menuBtn.innerHTML = `<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">${dots}<path class="x" d="M4 4l12 12" fill="none"/><path class="x" d="M16 4L4 16" fill="none"/></svg>`;
+menuBtn.innerHTML = `<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">${dots}<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="x" d="M4 4l12 12"/><path class="x" d="M16 4L4 16"/></g></svg>`;
 function restorePrefs() {
   prefControls.forEach((c) => actions.insertBefore(c, actions.querySelector(".cta-desktop")));
 }
