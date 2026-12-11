@@ -89,7 +89,8 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 .actions > * { flex: none; }
 /* Right-aligned without justify-content, so overflowing controls stay scrollable */
 .bar > .actions { justify-content: flex-start; }
-.bar > .actions > :first-child { margin-left: auto; }
+/* Spacer instead of :first-child, so the menu button stays right even when the prefs move into the open menu */
+.bar > .actions::before { content: ""; flex: none; margin-left: auto; margin-right: -8px; }
 .announce__tag { background: #fff; color: #0f0f0f; font-size: 11px; line-height: 1.3; text-transform: uppercase; padding: 1px 8px; letter-spacing: .04em; border-radius: 2px; }
 .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 73px; border-bottom: 1px solid var(--border); max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; text-decoration: none; }
@@ -101,19 +102,34 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 .lang { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 4px; border-radius: 18px; background: var(--fill-subtle); }
 .lang button { width: 34px; height: 28px; border: 0; border-radius: 14px; background: transparent; color: var(--text-3); font-size: 13px; font-weight: 500; line-height: 1.5; cursor: pointer; transition: background-color .25s var(--ease-out), color .25s; }
 .lang button[aria-pressed="true"] { background: var(--surface-raised); color: var(--text); }
-.menu-btn { display: none; width: 40px; height: 40px; }
-.menu { position: fixed; left: 0; right: 0; top: var(--menu-top, 105px); bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); display: flex; flex-direction: column; animation: menu-in .4s var(--ease-out); }
+/* Menu button (DesignMe: 40px, r4); dots morph into an X */
+.menu-btn { display: none; width: 40px; height: 40px; border-radius: 4px; transition: background-color .2s var(--ease-out); }
+.menu-btn[aria-expanded="true"] { background: var(--fill-subtle); }
+.menu-btn circle { transform-box: fill-box; transform-origin: center; transition: transform .32s var(--ease-out), opacity .2s ease; }
+.menu-btn .x { stroke-dasharray: 17; stroke-dashoffset: 17; transition: stroke-dashoffset .38s var(--ease-out); }
+.menu-btn[aria-expanded="true"] .dot-x { transform: scale(.45); }
+.menu-btn[aria-expanded="true"] .dot-off { transform: scale(.2); opacity: 0; }
+.menu-btn[aria-expanded="true"] .x { stroke-dashoffset: 0; transition-delay: .06s; }
+/* Sheet unfolds downwards, then its parts rise in one after another (DesignMe timings) */
+.menu { position: fixed; left: 0; right: 0; top: var(--menu-top, 105px); bottom: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); display: flex; flex-direction: column; animation: menu-in .48s var(--ease-out); }
+.menu.is-closing { animation: menu-out .32s cubic-bezier(.4, 0, .2, 1) forwards; }
 /* Open menu: fills the viewport below the header, the page behind cannot scroll */
 html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .menu[hidden] { display: none; }
-@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes menu-in { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes menu-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); } }
+@keyframes m-fade { from { opacity: 0; } }
+@keyframes m-rise { from { transform: translate3d(0, 24px, 0); } }
+@keyframes m-up { from { transform: translate3d(0, calc(100% + 13px), 0); } }
 .menu__list { display: flex; flex-direction: column; padding-top: 8px; }
-.menu__list a { display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 8px; border-top: 1px solid var(--border); font: 600 24px/1.15 var(--font-display); letter-spacing: -0.01em; text-decoration: none; animation: rise .45s var(--ease-out) backwards; }
+.menu__list a { display: flex; justify-content: space-between; align-items: center; height: 64px; padding: 0 8px; border-top: 1px solid var(--border); font: 600 24px/1.15 var(--font-display); letter-spacing: -0.01em; text-decoration: none; }
+.menu__list a, .menu__prefs { animation: m-fade .36s ease var(--d, 90ms) backwards, m-rise .56s var(--ease-out) var(--d, 90ms) backwards; }
 .menu__list a:first-child { border-top: 0; }
 .menu__list a span { font: 400 16px var(--font); }
-.menu__list a:nth-child(2) { animation-delay: .04s; } .menu__list a:nth-child(3) { animation-delay: .08s; } .menu__list a:nth-child(4) { animation-delay: .12s; }
-.menu__prefs { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 24px; }
-.menu__cta { margin-top: auto; padding-top: 13px; padding-bottom: 13px; border-top: 1px solid var(--border); max-width: none; }
+.menu__list a:nth-child(2) { --d: 125ms; } .menu__list a:nth-child(3) { --d: 160ms; } .menu__list a:nth-child(4) { --d: 195ms; } .menu__list a:nth-child(5) { --d: 230ms; }
+.menu__prefs { --d: 265ms; display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 24px; }
+.menu__cta { margin-top: auto; padding-top: 13px; padding-bottom: 13px; border-top: 1px solid var(--border); max-width: none; overflow: hidden; }
+.menu__cta .btn { animation: m-fade .3s ease .3s backwards, m-up .56s var(--ease-out) .3s backwards; }
 
 /* Sections: 128 padding, heading block 760 wide, 80 to content */
 .section { position: relative; padding-block: var(--section); }

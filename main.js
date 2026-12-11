@@ -40,19 +40,39 @@ const prefControls = [actions.querySelector(".lang"), actions.querySelector("[da
 const prefsWrap = document.createElement("div");
 prefsWrap.style.cssText = "display:flex;gap:8px;align-items:center";
 prefs.append(prefsWrap);
+// Icon morphs like DesignMe: dots shrink (corners + center stay as the X's ends), then the X draws in
+const dots = [[4, 4], [10, 4], [16, 4], [4, 10], [10, 10], [16, 10], [4, 16], [10, 16], [16, 16]]
+  .map(([x, y], i) => `<circle class="${i % 2 ? "dot-off" : "dot-x"}" cx="${x}" cy="${y}" r="1.6"/>`).join("");
+menuBtn.innerHTML = `<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">${dots}<path class="x" d="M4 4l12 12" fill="none"/><path class="x" d="M16 4L4 16" fill="none"/></svg>`;
+function restorePrefs() {
+  prefControls.forEach((c) => actions.insertBefore(c, actions.querySelector(".cta-desktop")));
+}
 function setMenu(open) {
-  menu.hidden = !open;
+  const isOpen = !menu.hidden && !menu.classList.contains("is-closing");
+  if (open === isOpen) return;
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  menuBtn.innerHTML = open
-    ? '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>'
-    : '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/></svg>';
-  menuBtn.style.background = open ? "var(--fill-subtle)" : "";
-  prefControls.forEach((c) => (open ? prefsWrap.append(c) : actions.insertBefore(c, actions.firstChild && actions.querySelector(".cta-desktop"))));
-  if (open) menu.style.setProperty("--menu-top", `${Math.round(menuBtn.closest(".bar").getBoundingClientRect().bottom)}px`);
   root.classList.toggle("menu-open", open);
+  if (open) {
+    menu.classList.remove("is-closing");
+    menu.style.setProperty("--menu-top", `${Math.round(menuBtn.closest(".bar").getBoundingClientRect().bottom)}px`);
+    prefControls.forEach((c) => prefsWrap.append(c));
+    menu.hidden = false;
+    return;
+  }
+  // Sheet folds back up first; controls return to the header once it's gone
+  if (reduceMotion) { menu.hidden = true; restorePrefs(); return; }
+  menu.classList.add("is-closing");
+  menu.addEventListener("animationend", function done(e) {
+    if (e.target !== menu) return;
+    menu.removeEventListener("animationend", done);
+    if (!menu.classList.contains("is-closing")) return;
+    menu.classList.remove("is-closing");
+    menu.hidden = true;
+    restorePrefs();
+  });
 }
-menuBtn.addEventListener("click", () => setMenu(menu.hidden));
+menuBtn.addEventListener("click", () => setMenu(menu.hidden || menu.classList.contains("is-closing")));
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
 window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
