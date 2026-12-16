@@ -338,23 +338,23 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 .footer__legal .spacer { flex: 1; }
 
 /* Motion: entry (header, hero) mirrors DesignMe hl-rise / hl-settle */
-@keyframes rise { from { opacity: .01; transform: translate3d(0, 16px, 0); } }
-@keyframes settle { from { opacity: .01; transform: translate3d(0, 24px, 0) scale(.97); } }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+@keyframes settle { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.97); } }
 @keyframes unfold { 0% { clip-path: inset(0 0 100%); opacity: .4; transform: translateY(24px); } 50% { opacity: 1; } 100% { clip-path: inset(0); opacity: 1; transform: none; } }
 .js [data-enter] { animation: rise .8s var(--ease-out) calc(.1s + var(--i, 0) * .08s) backwards; }
 .js [data-enter="media"] { animation-name: settle; animation-duration: 1s; }
 .js .site-header[data-enter] { animation-name: hdr-unfold; animation-duration: .6s; }
-@keyframes hdr-unfold { from { opacity: .01; transform: translate3d(0, -10px, 0); } }
+@keyframes hdr-unfold { from { opacity: 0; transform: translate3d(0, -10px, 0); } }
 
 /* Motion: scroll reveal mirrors DesignMe rv-rise / rv-unfold */
-.js [data-reveal]:not(.is-in) { opacity: .01; transform: translateY(14px); }
+.js [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(14px); }
 .js [data-reveal].is-in { animation: rise .45s var(--ease-out) var(--rv-d, 0ms) backwards; }
 .js [data-reveal="media"]:not(.is-in) { clip-path: inset(0 0 100%); opacity: .4; transform: translateY(24px); }
 .js [data-reveal="media"].is-in { animation: unfold .6s var(--ease-out) var(--rv-d, 0ms) backwards; }
 /* Logo roll: label first, then the cells rise one by one (cells, not logos, so the logo swap stays untouched) */
 .js [data-reveal="roll"]:not(.is-in) { opacity: 1; transform: none; }
 .js [data-reveal="roll"].is-in { animation: none; }
-.js [data-reveal="roll"]:not(.is-in) :is(.roll__label, li) { opacity: .01; }
+.js [data-reveal="roll"]:not(.is-in) :is(.roll__label, li) { opacity: 0; }
 .js [data-reveal="roll"].is-in :is(.roll__label, li) { animation: rise .6s var(--ease-out) calc(var(--roll-d, 0s) + var(--n, 0) * 70ms) backwards; }
 .js [data-reveal="roll"] li:nth-child(1) { --n: 1; } .js [data-reveal="roll"] li:nth-child(2) { --n: 2; } .js [data-reveal="roll"] li:nth-child(3) { --n: 3; } .js [data-reveal="roll"] li:nth-child(4) { --n: 4; } .js [data-reveal="roll"] li:nth-child(5) { --n: 5; }
 
