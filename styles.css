@@ -80,10 +80,10 @@ h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
 [data-theme="dark"] .announce { background: #111; }
 /* Banner motion (DesignMe): soft light spots drift slowly, a glint + text shine sweep every 6s */
 .announce { isolation: isolate; }
-.announce::before { content: ""; position: absolute; inset: 0 -50%; z-index: -2; pointer-events: none; background: radial-gradient(22% 220% at 18% 40%, #ffffff14, transparent 70%), radial-gradient(18% 200% at 42% 70%, #ffffff12, transparent 70%), radial-gradient(20% 240% at 63% 30%, #ffffff0d, transparent 70%), radial-gradient(16% 200% at 84% 60%, #ffffff0f, transparent 70%); animation: ann-flow 26s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
-.announce::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 38%, #ffffff17 50%, transparent 62%); transform: translate3d(-100%, 0, 0); animation: ann-glint 6s cubic-bezier(.65, 0, .35, 1) 1.4s infinite; }
+.announce::before { content: ""; position: absolute; inset: 0 -50%; z-index: -2; pointer-events: none; background: radial-gradient(22% 220% at 18% 40%, #ffffff14, transparent 70%), radial-gradient(18% 200% at 42% 70%, #ffffff12, transparent 70%), radial-gradient(20% 240% at 63% 30%, #ffffff0d, transparent 70%), radial-gradient(16% 200% at 84% 60%, #ffffff0f, transparent 70%); animation: ann-flow 26s cubic-bezier(.65, 0, .35, 1) var(--clock, 0s) infinite alternate; }
+.announce::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 38%, #ffffff17 50%, transparent 62%); transform: translate3d(-100%, 0, 0); animation: ann-glint 6s cubic-bezier(.65, 0, .35, 1) var(--clock, 1.4s) infinite; }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .announce > .lg-only, .announce > .sm-only { background: linear-gradient(105deg, transparent 40%, #f5f5f5 50%, transparent 60%) -100vw 0 / 100vw 100% no-repeat, linear-gradient(#f5f5f5bf, #f5f5f5bf); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ann-shine 6s cubic-bezier(.65, 0, .35, 1) 1.4s infinite; }
+  .announce > .lg-only, .announce > .sm-only { background: linear-gradient(105deg, transparent 40%, #f5f5f5 50%, transparent 60%) -100vw 0 / 100vw 100% no-repeat, linear-gradient(#f5f5f5bf, #f5f5f5bf); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ann-shine 6s cubic-bezier(.65, 0, .35, 1) var(--clock, 1.4s) infinite; }
 }
 .announce:is(:hover, :focus-visible)::after, .announce:is(:hover, :focus-visible) > span { animation-play-state: paused; }
 @keyframes ann-flow { from { transform: translate3d(-12%, 0, 0); } to { transform: translate3d(12%, 0, 0); } }
@@ -341,9 +341,23 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
 @keyframes settle { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.97); } }
 @keyframes unfold { 0% { clip-path: inset(0 0 100%); opacity: .4; transform: translateY(24px); } 50% { opacity: 1; } 100% { clip-path: inset(0); opacity: 1; transform: none; } }
-.js [data-enter] { animation: rise .8s var(--ease-out) calc(.1s + var(--i, 0) * .08s) backwards; }
+.js [data-enter] { animation: rise .8s var(--ease-out) calc(var(--hl-start, .1s) + var(--i, 0) * .08s) backwards; }
 .js [data-enter="media"] { animation-name: settle; animation-duration: 1s; }
 .js .site-header[data-enter] { animation-name: hdr-unfold; animation-duration: .6s; }
+
+/* Page transitions (DesignMe): the header stays put, the old page lifts away, the new one unfolds below it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.site-header { view-transition-name: site-header; }
+html.pt-in { --hl-start: .36s; }
+html.pt-in .site-header[data-enter] { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .64s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); animation-fill-mode: both; }
+::view-transition-old(root) { animation-name: pt-lift; }
+::view-transition-new(root) { animation-name: pt-unfold; }
+::view-transition-group(site-header) { animation-duration: .2s; }
+@keyframes pt-lift { to { transform: translateY(-20px); opacity: .5; } }
+@keyframes pt-unfold { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
 @keyframes hdr-unfold { from { opacity: 0; transform: translate3d(0, -10px, 0); } }
 
 /* Motion: scroll reveal mirrors DesignMe rv-rise / rv-unfold */
@@ -360,6 +374,7 @@ html.menu-open { overflow: hidden; overscroll-behavior: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .js [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 

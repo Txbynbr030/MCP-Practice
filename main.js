@@ -73,6 +73,15 @@ function setMenu(open) {
   });
 }
 menuBtn.addEventListener("click", () => setMenu(menu.hidden || menu.classList.contains("is-closing")));
+// Page transition snapshot is taken right after this: close the menu instantly so the persistent header is captured clean
+addEventListener("pageswap", () => {
+  if (menu.hidden) return;
+  menu.classList.remove("is-closing");
+  menu.hidden = true;
+  menuBtn.setAttribute("aria-expanded", "false");
+  root.classList.remove("menu-open");
+  restorePrefs();
+});
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
 window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
