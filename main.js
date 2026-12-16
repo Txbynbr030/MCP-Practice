@@ -266,7 +266,7 @@ document.querySelectorAll("[data-contact-form]").forEach((form) => {
     }
     const d = Object.fromEntries(new FormData(form));
     const body = `${d.project}\n\n${d.name}${d.company ? " · " + d.company : ""}\n${d.email}`;
-    window.location.href = `mailto:tobias.neubauer.1@web.de?subject=${encodeURIComponent("New project · " + d.name)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:txbynbr@gmail.com?subject=${encodeURIComponent("New project · " + d.name)}&body=${encodeURIComponent(body)}`;
   });
 });
 
@@ -285,7 +285,7 @@ document.querySelectorAll("[data-cal]").forEach((cal) => {
     cal.querySelectorAll("[data-time]").forEach((a) => {
       const t = fmt === "24" ? to24(a.dataset.time) : a.dataset.time;
       a.textContent = t;
-      a.href = `mailto:tobias.neubauer.1@web.de?subject=${encodeURIComponent(`Intro call · ${names[new Date(2026, 11, day).getDay()]} ${day} Dec, ${t} (Berlin)`)}`;
+      a.href = `mailto:txbynbr@gmail.com?subject=${encodeURIComponent(`Intro call · ${names[new Date(2026, 11, day).getDay()]} ${day} Dec, ${t} (Berlin)`)}`;
     });
   };
   cal.addEventListener("click", (e) => {
