@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=49" />
+  <link rel="stylesheet" href="styles.css?v=50" />
 </head>
 <body class="page-subtle page-contact">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" data-enter style="--i:0">
     <a class="announce" href="contact.html">
       <span class="announce__tag">Open</span>
       <span class="lg-only">Open for solo projects and team roles in 2027</span><span class="sm-only">Open for new projects in 2027</span>
@@ -60,12 +60,12 @@
   <main id="main">
     <section class="chero container">
       <div class="chero__intro">
-          <p class="eyebrow">Start a project</p>
-          <h1 class="title-1">Tell me about<br />your project.</h1>
-          <p class="chero__sub">I’ll help you shape the scope, timeline<br class="br-lg" /> and next steps.</p>
+          <p class="eyebrow" data-enter style="--i:1">Start a project</p>
+          <h1 class="title-1" data-enter style="--i:2">Tell me about<br />your project.</h1>
+          <p class="chero__sub" data-enter style="--i:3">I’ll help you shape the scope, timeline<br class="br-lg" /> and next steps.</p>
       </div>
 
-      <form class="form-card" data-contact-form novalidate>
+      <form class="form-card" data-enter="media" style="--i:4" data-contact-form novalidate>
         <div class="steps">
           <p class="eyebrow" data-step-label>Step 1 of 2</p>
           <div class="steps__bar" aria-hidden="true"><i class="on"></i><i></i></div>
@@ -87,7 +87,7 @@
           <p class="fnote">I only use these details to reply to you. <a href="#">Privacy policy</a></p>
         </div>
       </form>
-      <div class="chero__talk">
+      <div class="chero__talk" data-enter style="--i:5">
         <p>Prefer to talk?</p>
         <div class="ctas">
           <a class="btn btn-primary" href="book-call.html">Book an intro call</a>
@@ -96,7 +96,7 @@
       </div>
     </section>
 
-    <section class="roll roll--subtle" aria-label="Clients">
+    <section class="roll roll--subtle" aria-label="Clients" data-reveal="roll">
       <p class="roll__label container">Worked with teams and brands like</p>
       <div class="roll__band">
         <ul class="roll__grid container" data-roll>
@@ -147,6 +147,6 @@
     <div class="footer__legal container"><span>© Tobias Neubauer 2026. All rights reserved.</span><a href="#">Privacy policy</a><a href="#">Imprint</a><span class="spacer"></span><a href="#">LinkedIn</a></div>
   </footer>
 
-  <script src="main.js?v=49"></script>
+  <script src="main.js?v=50"></script>
 </body>
 </html>

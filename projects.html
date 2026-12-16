@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=49" />
+  <link rel="stylesheet" href="styles.css?v=50" />
 </head>
 <body class="page-projects page-subtle">
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
+  <header class="site-header" data-enter style="--i:0">
     <a class="announce" href="contact.html">
       <span class="announce__tag">Open</span>
       <span class="lg-only">Open for solo projects and team roles in 2027</span><span class="sm-only">Open for new projects in 2027</span>
@@ -59,10 +59,10 @@
 
   <main id="main">
     <section class="phead container">
-      <p class="eyebrow">Projects</p>
-      <h1 class="title-1">Product, brand and web work that shipped</h1>
-      <p class="phead__sub">Selected projects for startups, businesses and non-profits, from the first flow to the live result.</p>
-      <div class="chips" role="group" aria-label="Filter projects" data-filter>
+      <p class="eyebrow" data-enter style="--i:1">Projects</p>
+      <h1 class="title-1" data-enter style="--i:2">Product, brand and web work that shipped</h1>
+      <p class="phead__sub" data-enter style="--i:3">Selected projects for startups, businesses and non-profits, from the first flow to the live result.</p>
+      <div class="chips" data-enter style="--i:4" role="group" aria-label="Filter projects" data-filter>
         <button class="chip" type="button" aria-pressed="true" data-filter-value="All">All</button>
         <button class="chip" type="button" aria-pressed="false" data-filter-value="Product">Product</button>
         <button class="chip" type="button" aria-pressed="false" data-filter-value="Identity">Identity</button>
@@ -146,6 +146,6 @@
     <div class="footer__legal container"><span>© Tobias Neubauer 2026. All rights reserved.</span><a href="#">Privacy policy</a><a href="#">Imprint</a><span class="spacer"></span><a href="#">LinkedIn</a></div>
   </footer>
 
-  <script src="main.js?v=49"></script>
+  <script src="main.js?v=50"></script>
 </body>
 </html>
